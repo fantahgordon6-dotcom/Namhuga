@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | namuhuga_kilembe_primary</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">N</span>
+          <span>namuhuga_kilembe_primary</span>
+        </a>
+        <nav class="nav-links" aria-label="Admin navigation">
+          <a href="index.html">Back to site</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="admin-page">
+      <section class="container admin-shell">
+        <div class="auth-card" id="loginCard">
+          <p class="eyebrow">Admin Access</p>
+          <h1>School Admin Login</h1>
+          <p>Sign in to update the school website content and receive new applications.</p>
+          <form id="loginForm" class="admin-form">
+            <label>
+              Username
+              <input type="text" id="username" placeholder="Enter username" required />
+            </label>
+            <label>
+              Password
+              <input type="password" id="password" placeholder="Enter password" required />
+            </label>
+            <button class="btn btn-primary" type="submit">Login</button>
+          </form>
+          <p class="form-note">Demo login: admin / school2026</p>
+        </div>
+
+        <div class="dashboard-card hidden" id="dashboardCard">
+          <div class="dashboard-header">
+            <div>
+              <p class="eyebrow">Admin Dashboard</p>
+              <h2>Manage school content</h2>
+            </div>
+            <button class="btn btn-secondary" id="logoutBtn" type="button">Logout</button>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel">
+              <h3>Update website content</h3>
+              <form id="contentForm" class="admin-form">
+                <label>
+                  School name
+                  <input type="text" id="siteName" name="siteName" />
+                </label>
+                <label>
+                  Hero title
+                  <input type="text" id="heroTitle" name="heroTitle" />
+                </label>
+                <label>
+                  Hero description
+                  <textarea id="heroDescription" name="heroDescription" rows="3"></textarea>
+                </label>
+                <label>
+                  Contact email
+                  <input type="email" id="contactEmail" name="contactEmail" />
+                </label>
+                <button class="btn btn-primary" type="submit">Save changes</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <h3>Receive applications</h3>
+              <form id="applicationForm" class="admin-form">
+                <label>
+                  Child full name
+                  <input type="text" id="childName" required />
+                </label>
+                <label>
+                  Parent / guardian name
+                  <input type="text" id="parentName" required />
+                </label>
+                <label>
+                  Phone number
+                  <input type="tel" id="phone" required />
+                </label>
+                <label>
+                  Class applying for
+                  <input type="text" id="className" required />
+                </label>
+                <label>
+                  Message
+                  <textarea id="applicationMessage" rows="3"></textarea>
+                </label>
+                <button class="btn btn-primary" type="submit">Save application</button>
+              </form>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h3>Recent applications</h3>
+              <span id="applicationCount">0</span>
+            </div>
+            <div id="applicationsList" class="application-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="db.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
